@@ -33,6 +33,13 @@ namespace BankApplication.Services
                         "EXEC InsertDatainLogin @Username",
                         new SqlParameter("@Username", username)
                     );
+                    Random rand = new Random();
+                    int num = rand.Next(10, 16);
+                    db.Database.ExecuteSqlRaw(
+                    "EXEC CreateAccount_Details @Username, @AccountNumber",
+                     new SqlParameter("@Username", username),
+                    new SqlParameter("@AccountNumber", num)
+                     );
                 }
 
                 status = true;

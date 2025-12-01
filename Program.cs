@@ -1,69 +1,94 @@
 ﻿using BankApplication.Model;
 using BankApplication.Services;
 using System;
-using System.Globalization;
 using System.Linq;
 
 class Program
 {
     static void Main()
     {
-        Console.WriteLine("****** Welcome in Our Bank ********");
-        bool Login_status = true;
+        Console.WriteLine("****** Welcome to Our Bank ********");
+        bool loginStatus = true;
+
         do
         {
             using var db = new AppDbContext();
-            Console.WriteLine("1.Login \n2.SignUP \n3. Exist");
-            string userinput = Console.ReadLine();
-            if (userinput.Contains("1"))
+            Console.WriteLine("1. Login \n2. Sign Up \n3. Exit");
+            string userInput = Console.ReadLine();
+
+            if (userInput == "1")
             {
                 Console.Clear();
-                Console.WriteLine("Enter UserName");
-                string Name = Console.ReadLine();
-                Console.WriteLine("Enter Your Password");
-                string password = Console.ReadLine();
-                // Correct way to query
-                var login = new Login_View();
-                login.Login(Name, password);
-            }
-            else if (userinput.Contains("2"))
-            {  Console.Clear();
-                Console.WriteLine("********Please Enter below Details******");
-                Console.WriteLine("Please Enter Your Name");
-                string Name = Console.ReadLine();
-                Console.WriteLine("Please Enter Your Password");
-                string Password = Console.ReadLine();
-                Console.WriteLine("Please Enter Your Phone Number");
-                string PhoneNumber = Console.ReadLine();
-                Console.WriteLine("Please Enter your Email");
-                string Email = Console.ReadLine();
-                Console.WriteLine("Enter Your User name");
+                Console.WriteLine("Enter Username:");
                 string username = Console.ReadLine();
-                var userName_db = db.Logins.Where(x => x.Username == username).ToList();
-                if (userName_db.Count != 0)
+                Console.WriteLine("Enter Password:");
+                string password = Console.ReadLine();
+
+                var login = new Login_View();
+                bool isUserLogin = login.Login(username, password);
+
+                if (isUserLogin)
                 {
-                    Console.WriteLine("This username" + username + "already exist");
-                    Console.WriteLine("Enter Your User name");
-                    username = Console.ReadLine();
+                    Console.Clear();
+                    Console.WriteLine("****** Banking Services *****");
+                    Console.WriteLine("1. Account Details");
+                    Console.WriteLine("2. Transactions");
+                    Console.WriteLine("3. Loans");
+                    Console.WriteLine("4. CIBIL Score");    
+                    Console.WriteLine("5. Bank-to-Bank Transfer");
+                    Console.WriteLine("6. Mobile Number Transfer");
+                    Console.WriteLine("7. UPI Transfer");
+                    userInput= Console.ReadLine();
+                    if (userInput.Contains("1"))
+                    {
+                        var obj = new Account_view();
+                        obj.Account_Details(username);
+                    }
 
                 }
-
-                var sign_obj = new Signup_view();
-                sign_obj.SignUp(username, Password, Name, PhoneNumber, Email);
-
+                else
+                {
+                    Console.WriteLine("Invalid login. Try again.");
+                }
             }
-            else if(userinput.Contains("3"))
+            else if (userInput == "2")
             {
-                Login_status =false;
+                Console.Clear();
+                Console.WriteLine("******** Please Enter Below Details ********");
+                Console.Write("Name: ");
+                string name = Console.ReadLine();
+                Console.Write("Password: ");
+                string password = Console.ReadLine();
+                Console.Write("Phone Number: ");
+                string phoneNumber = Console.ReadLine();
+                Console.Write("Email: ");
+                string email = Console.ReadLine();
+                Console.Write("Username: ");
+                string username = Console.ReadLine();
+
+                var userExists = db.Logins.Any(x => x.Username == username)
+                                 || db.Signups.Any(x => x.username == username);
+
+                if (userExists)
+                {
+                    Console.WriteLine($"This username '{username}' already exists. Please choose another.");
+                    username = Console.ReadLine();
+                }
+
+                var signup = new Signup_view();
+                signup.SignUp(username, password, name, phoneNumber, email);
+
+                Console.WriteLine("Signup successful!");
+            }
+            else if (userInput == "3")
+            {
+                loginStatus = false;
             }
             else
             {
-                Console.WriteLine("Give Right Input");
+                Console.WriteLine("Invalid input. Please try again.");
             }
 
-        }
-        while (Login_status);
-
-
+        } while (loginStatus);
     }
 }

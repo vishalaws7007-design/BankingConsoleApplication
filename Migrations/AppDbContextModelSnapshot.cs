@@ -21,6 +21,22 @@ namespace BankApplication.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("BankApplication.Model.Account", b =>
+                {
+                    b.Property<string>("username")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("account")
+                        .HasColumnType("int");
+
+                    b.Property<int>("balance")
+                        .HasColumnType("int");
+
+                    b.HasKey("username");
+
+                    b.ToTable("Accounts");
+                });
+
             modelBuilder.Entity("BankApplication.Model.Login", b =>
                 {
                     b.Property<string>("Username")
