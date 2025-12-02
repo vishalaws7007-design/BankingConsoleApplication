@@ -38,7 +38,7 @@ namespace BankApplication.Services
                     db.Database.ExecuteSqlRaw(
                     "EXEC CreateAccount_Details @Username, @AccountNumber",
                      new SqlParameter("@Username", username),
-                    new SqlParameter("@AccountNumber", num)
+                     new SqlParameter("@AccountNumber", num.ToString())
                      );
                 }
 
