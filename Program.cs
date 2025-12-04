@@ -37,12 +37,21 @@ class Program
                     Console.WriteLine("4. CIBIL Score");    
                     Console.WriteLine("5. Bank-to-Bank Transfer");
                     Console.WriteLine("6. Mobile Number Transfer");
-                    Console.WriteLine("7. UPI Transfer");
                     userInput= Console.ReadLine();
                     if (userInput.Contains("1"))
                     {
                         var obj = new Account_view();
                         obj.Account_Details(username);
+                    }
+                    if (userInput.Contains("2")) {
+                      Console.Clear();
+                        var obj = new Transaction_View();
+                        obj.transaction(username);
+                     }
+                    if (userInput.Contains("6"))
+                    {   Console.Clear();
+                        
+
                     }
 
                 }
