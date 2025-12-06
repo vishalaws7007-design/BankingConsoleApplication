@@ -50,7 +50,13 @@ class Program
                      }
                     if (userInput.Contains("6"))
                     {   Console.Clear();
-                        
+                        //  
+                        var obj = new PhoneTransfer_View();
+                        Console.WriteLine("Enter Phone Number");
+                        var Phone_number =Console.ReadLine();
+                        Console.WriteLine("Enter Amount");
+                        var amount =Console.ReadLine();
+                      var status=  obj.PhoneTransfer(username,Phone_number,amount);
 
                     }
 

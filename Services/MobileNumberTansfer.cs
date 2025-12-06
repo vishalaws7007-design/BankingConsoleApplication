@@ -8,7 +8,7 @@ namespace BankApplication.Services
     {
         public bool MobileNumber(string user,string Mobile)
         {
-
+            
 
             return true;
 
