@@ -44,6 +44,11 @@ namespace BankApplication.Services
                 receiverAccount.balance += transferAmount;
                 db.SaveChanges();
                 Tran_status = true;
+                if (Tran_status)
+                {
+                    var obj = new Transcation_Detatail_view();
+                    obj.Transcation_Details(User,Amount, receiverAccount.username, senderAccount.balance.ToString(),"PhoneTransfer" );
+                }
                 Console.WriteLine("Transfer successful");
             }
             catch (Exception ex)

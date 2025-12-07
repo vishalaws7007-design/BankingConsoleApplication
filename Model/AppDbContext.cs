@@ -17,6 +17,7 @@ namespace BankApplication.Model
         public DbSet<Signup> Signups { get; set; }
         public DbSet<Account> Accounts { get; set; }
         public DbSet<Transaction>transactions { get; set; }
+        public DbSet<Loans>Loans { get; set; }
 
     }
 }

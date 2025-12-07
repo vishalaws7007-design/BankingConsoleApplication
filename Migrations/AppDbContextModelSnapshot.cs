@@ -37,6 +37,40 @@ namespace BankApplication.Migrations
                     b.ToTable("Accounts");
                 });
 
+            modelBuilder.Entity("BankApplication.Model.Loans", b =>
+                {
+                    b.Property<string>("LoanID")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("LoanAmount")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("LoanDuration")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("LoanEndDate")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("LoanRate")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("LoanStartDate")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("LoanStatus")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("LoanType")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("accountNumber")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("LoanID");
+
+                    b.ToTable("Loans");
+                });
+
             modelBuilder.Entity("BankApplication.Model.Login", b =>
                 {
                     b.Property<string>("Username")
